@@ -1,0 +1,33 @@
+"""Run from the tool folder: python -m unittest discover -s tests"""
+import json
+import shutil
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))
+
+from quietrag.engine import build_index, search  # noqa: E402
+
+
+class Expected(unittest.TestCase):
+    def test_questions_find_expected_file(self):
+        cases = json.loads((ROOT / "tests" / "expected.json").read_text(encoding="utf-8"))
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            docs = tmp / "docs"
+            shutil.copytree(ROOT / "sample_docs", docs)
+            files, _ = build_index(docs)
+            self.assertEqual(files, 3)
+            for c in cases:
+                res = search(docs, c["question"], top=1)
+                self.assertTrue(res, c["question"])
+                self.assertEqual(res[0][1]["file"], c["expected_file"], c["question"])
+        finally:
+            shutil.rmtree(tmp)
+
+
+if __name__ == "__main__":
+    unittest.main()

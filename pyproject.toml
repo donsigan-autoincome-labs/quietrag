@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools==75.6.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quietrag"
+version = "0.1.0"
+description = "Local search over your md/txt notes. No network, no API key."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []  # standard library only
+license = {text = "MIT"}
+
+[project.scripts]
+rag = "quietrag.cli:main"
+quietrag = "quietrag.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

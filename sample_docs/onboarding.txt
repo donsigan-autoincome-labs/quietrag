@@ -1,0 +1,6 @@
+New developer onboarding
+
+On day one, ask the team lead for a laptop and a repository invitation.
+Read the coding style guide before opening your first pull request.
+
+Every new developer pairs with a mentor for the first two weeks.

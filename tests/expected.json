@@ -1,0 +1,5 @@
+[
+  {"question": "How long are database backups kept?", "expected_file": "backup.md"},
+  {"question": "Who helps a new developer in the first weeks?", "expected_file": "onboarding.txt"},
+  {"question": "병가는 며칠까지 쓸 수 있나요?", "expected_file": "휴가규정.md"}
+]
