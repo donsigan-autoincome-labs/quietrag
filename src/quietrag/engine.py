@@ -59,7 +59,7 @@ def chunk_file(text):
     return chunks
 
 
-def build_index(folder):
+def build_index(folder, skipped=None):
     root = Path(folder).resolve()
     if not root.is_dir():
         raise SystemExit(f"Not a folder: {folder}")
@@ -73,6 +73,8 @@ def build_index(folder):
         try:
             text = p.read_text(encoding="utf-8")
         except (UnicodeDecodeError, OSError):
+            if skipped is not None:
+                skipped.append(p.relative_to(root).as_posix())
             continue
         files += 1
         rel = p.relative_to(root).as_posix()

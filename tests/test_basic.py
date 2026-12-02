@@ -28,6 +28,18 @@ class Expected(unittest.TestCase):
         finally:
             shutil.rmtree(tmp)
 
+    def test_non_utf8_file_is_reported(self):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            (tmp / "good.md").write_text("backup policy", encoding="utf-8")
+            (tmp / "bad.txt").write_bytes(b"\xff\xfe\x00bad")
+            skipped = []
+            files, _ = build_index(tmp, skipped)
+            self.assertEqual(files, 1)
+            self.assertEqual(skipped, ["bad.txt"])
+        finally:
+            shutil.rmtree(tmp)
+
 
 if __name__ == "__main__":
     unittest.main()

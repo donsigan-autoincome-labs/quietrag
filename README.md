@@ -18,7 +18,7 @@ Keyword ranking (BM25) written with the Python standard library. English words a
 
 ## Limits (v0.1)
 
-- Only .md and .txt, UTF-8.
+- Only .md and .txt, UTF-8. Files in other encodings are skipped and listed by `rag index`.
 - Finds passages that share words with your question; it does not write answers.
 - Re-run `rag index` after files change.
 

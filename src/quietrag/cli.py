@@ -20,8 +20,11 @@ def main(argv=None):
 
     args = ap.parse_args(argv)
     if args.cmd == "index":
-        files, chunks = build_index(args.folder)
+        skipped = []
+        files, chunks = build_index(args.folder, skipped)
         print(f"Indexed {files} files, {chunks} passages.")
+        if skipped:
+            print(f"Skipped {len(skipped)} file(s) that are not UTF-8 text: " + ", ".join(skipped[:5]))
         return 0
     results = search(args.dir, args.question, args.top)
     if not results:
