@@ -3,16 +3,24 @@ import json
 import shutil
 import sys
 import tempfile
+import unicodedata
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from quietrag.engine import build_index, search  # noqa: E402
+from quietrag.engine import build_index, search, tokenize  # noqa: E402
 
 
 class Expected(unittest.TestCase):
+    def test_decomposed_korean_matches(self):
+        text = "휴가 규정"
+        nfd = unicodedata.normalize("NFD", text)
+        self.assertNotEqual(nfd, text)
+        self.assertEqual(tokenize(nfd), tokenize(text))
+        self.assertEqual(tokenize(nfd), ["휴가", "규정"])
+
     def test_questions_find_expected_file(self):
         cases = json.loads((ROOT / "tests" / "expected.json").read_text(encoding="utf-8"))
         tmp = Path(tempfile.mkdtemp())

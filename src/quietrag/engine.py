@@ -2,6 +2,7 @@
 import json
 import math
 import re
+import unicodedata
 from collections import Counter
 from pathlib import Path
 
@@ -16,7 +17,8 @@ _WORD = re.compile(r"[a-z0-9]+|[가-힣]+")
 def tokenize(text):
     """English/number words as-is; Korean runs as character pairs (bigrams)."""
     out = []
-    for m in _WORD.findall(text.lower()):
+    # Korean may be stored as separate letters (NFD); join them so it matches 가-힣.
+    for m in _WORD.findall(unicodedata.normalize("NFC", text).lower()):
         if "가" <= m[0] <= "힣":
             if len(m) == 1:
                 out.append(m)
